@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velvet Glow Salon & Bridal Studio | Luxury Makeup & Hair</title>
+  <title>Velvet Glow Salon & Bridal Studio | Luxury Indian Bridal, Hair & Skin</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Luxury Salon Font Pairing -->
+  <!-- Bold Luxury Salon Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -17,124 +17,349 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Playfair Display"', 'serif'],
           }
         }
       }
     }
   </script>
-</head>
-<body class="bg-[#FDFBF7] text-stone-900 font-sans scroll-smooth pb-20 md:pb-0">
 
-  <!-- TOP INFO STRIP -->
-  <div class="bg-[#4A1525] text-rose-100 text-xs py-2 px-5 md:px-16 flex flex-wrap items-center justify-between gap-2">
-    <p>✨ Boring Road, Patna • Open Tue–Sun: 10:30 AM – 8:30 PM</p>
-    <p class="font-semibold text-amber-200">★ 4.9/5 Rated • 600+ Happy Brides & Clients</p>
+  <style>
+    body {
+      background-color: #2c0818;
+      color: #fff5f8;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Rose Glow + Petal Float Animations */
+    @keyframes orbDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(45px, -35px) scale(1.12); }
+    }
+    @keyframes petalFloat {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(110vh) translateX(40px) rotate(220deg); opacity: 0; }
+    }
+    .rose-orb-1 { animation: orbDrift 15s ease-in-out infinite; }
+    .rose-orb-2 { animation: orbDrift 19s ease-in-out infinite reverse; }
+
+    .petal {
+      position: fixed;
+      top: -10vh;
+      pointer-events: none;
+      z-index: -5;
+      animation: petalFloat linear infinite;
+      filter: blur(0.4px);
+    }
+
+    /* TRUE TRANSLUCENT LIQUID GLASS (Roses refract right through it!) */
+    .liquid-rose-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 205, 226, 0.10) 48%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 24px 48px -16px rgba(24, 3, 13, 0.65),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 2px rgba(255, 170, 208, 0.22);
+    }
+
+    .liquid-rose-card {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 182, 213, 0.08) 55%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow:
+        0 20px 42px -16px rgba(22, 3, 12, 0.6),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 1px rgba(255, 182, 213, 0.18);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .liquid-rose-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 255, 255, 0.58);
+      box-shadow:
+        0 28px 54px -14px rgba(20, 2, 10, 0.72),
+        0 0 34px -8px rgba(244, 114, 182, 0.45),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .liquid-rose-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .rose-glow-btn {
+      background: linear-gradient(135deg, #fff1f5 0%, #fbcfe8 55%, #f9a8d4 100%);
+      color: #4a0d27;
+      box-shadow:
+        0 12px 28px -8px rgba(244, 114, 182, 0.6),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+      transition: all 0.25s ease;
+    }
+
+    .rose-glow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 36px -6px rgba(244, 114, 182, 0.85),
+        inset 0 1.5px 2px #ffffff;
+    }
+
+    .rose-deep-btn {
+      background: linear-gradient(135deg, #db2777 0%, #9d174d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 12px 26px -8px rgba(219, 39, 119, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    .rose-deep-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -6px rgba(236, 72, 153, 0.8);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-20 md:pb-0 selection:bg-pink-300 selection:text-rose-950">
+
+  <!-- FIXED REAL FLORAL ROSE BACKGROUND + VELVET ROSE LIGHTING -->
+  <div class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+    <!-- Real Pink Roses Floral Layer -->
+    <img
+      src="https://images.pexels.com/photos/65619/pexels-photo-65619.jpeg?auto=compress&cs=tinysrgb&w=1600"
+      alt=""
+      aria-hidden="true"
+      class="w-full h-full object-cover opacity-50 scale-105"
+    />
+    <!-- Luxury Velvet Mauve-Pink Tint Over Roses -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#3b0a20]/82 via-[#6d173d]/68 to-[#270615]/88"></div>
+    <!-- Soft Moving Pink & Rose-Gold Light Orbs -->
+    <div class="rose-orb-1 absolute -top-24 -left-20 w-[460px] h-[460px] rounded-full bg-pink-400/35 blur-[110px]"></div>
+    <div class="rose-orb-2 absolute top-[35%] -right-24 w-[500px] h-[500px] rounded-full bg-rose-400/30 blur-[120px]"></div>
+    <div class="rose-orb-1 absolute -bottom-24 left-[20%] w-[440px] h-[440px] rounded-full bg-fuchsia-400/25 blur-[120px]"></div>
   </div>
 
-  <!-- 1. LUXURY NAVBAR -->
-  <nav class="sticky top-0 z-40 bg-[#FDFBF7]/90 backdrop-blur border-b border-rose-100 px-5 md:px-16 py-4 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-full bg-[#4A1525] text-rose-100 flex items-center justify-center font-serif text-xl italic">V</span>
-      <div>
-        <p class="font-serif font-bold text-xl leading-none tracking-tight text-stone-900">Velvet Glow</p>
-        <p class="text-[10px] uppercase tracking-widest text-rose-800/70 mt-0.5">Salon & Bridal Studio</p>
+  <!-- SUBTLE FLOATING ROSE PETALS -->
+  <svg class="petal w-6 h-6 left-[8%]" style="animation-duration: 17s; animation-delay: 0s;" viewBox="0 0 24 24" fill="#fbcfe8"><path d="M12 2C7 5 4 11 7 17c2.5 4.5 8 5 11 1 3.5-4.5 1-12-6-16z"/></svg>
+  <svg class="petal w-5 h-5 left-[28%]" style="animation-duration: 21s; animation-delay: 4s;" viewBox="0 0 24 24" fill="#f9a8d4"><path d="M12 2C7 5 4 11 7 17c2.5 4.5 8 5 11 1 3.5-4.5 1-12-6-16z"/></svg>
+  <svg class="petal w-7 h-7 left-[56%]" style="animation-duration: 19s; animation-delay: 2s;" viewBox="0 0 24 24" fill="#fda4af"><path d="M12 2C7 5 4 11 7 17c2.5 4.5 8 5 11 1 3.5-4.5 1-12-6-16z"/></svg>
+  <svg class="petal w-5 h-5 left-[82%]" style="animation-duration: 23s; animation-delay: 6s;" viewBox="0 0 24 24" fill="#fbcfe8"><path d="M12 2C7 5 4 11 7 17c2.5 4.5 8 5 11 1 3.5-4.5 1-12-6-16z"/></svg>
+
+  <!-- TOP LUXURY STRIP -->
+  <div class="bg-[#230513]/75 backdrop-blur-md border-b border-white/15 text-pink-100 text-xs font-semibold py-2.5 px-5 md:px-14 flex flex-wrap items-center justify-between gap-2">
+    <p>🌸 Boring Road, Patna • Ladies-Only Luxury Bridal Studio • Tue–Sun: 10:30 AM – 8:30 PM</p>
+    <p class="text-amber-200 font-bold">★ 4.9/5 Rated • 600+ Happy Brides</p>
+  </div>
+
+  <!-- 1. FLOATING LIQUID GLASS NAVBAR -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6 mt-3">
+    <nav class="liquid-rose-glass max-w-6xl mx-auto rounded-full px-4 sm:px-7 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-white via-pink-200 to-rose-300 text-rose-950 flex items-center justify-center font-serif font-black text-xl italic shadow-lg">V</span>
+        <div>
+          <p class="font-serif font-black text-lg sm:text-xl leading-none tracking-tight text-white">Velvet Glow</p>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-200 mt-0.5">Bridal & Beauty Studio</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-bold text-pink-100">
+        <a href="#lookbook" class="hover:text-white transition">Bridal Lookbook</a>
+        <a href="#services" class="hover:text-white transition">Rate Card</a>
+        <a href="#bridal" class="hover:text-white transition">Bridal Suite</a>
+        <a href="#reviews" class="hover:text-white transition">Reviews</a>
       </div>
-    </a>
 
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
-      <a href="#services" class="hover:text-[#4A1525] transition">Service Menu</a>
-      <a href="#bridal" class="hover:text-[#4A1525] transition">Bridal Packages</a>
-      <a href="#reviews" class="hover:text-[#4A1525] transition">Client Love</a>
-    </div>
+      <a href="#book" class="rose-glow-btn whitespace-nowrap text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full">
+        Book Slot ✨
+      </a>
+    </nav>
+  </header>
 
-    <a href="#book" class="whitespace-nowrap bg-[#4A1525] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#6B2138] transition shadow-sm">
-      Book Appointment
-    </a>
-  </nav>
-
-  <!-- 2. EDITORIAL HERO SECTION -->
-  <section class="px-5 md:px-16 py-12 md:py-20 max-w-7xl mx-auto">
+  <!-- 2. LUXURY BRIDAL HERO SECTION -->
+  <section class="px-5 md:px-14 pt-12 pb-16 md:pt-16 md:pb-24 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <!-- Left Copy -->
-      <div class="lg:col-span-7">
-        <span class="inline-flex items-center gap-2 text-xs font-semibold text-[#6B2138] bg-rose-50 border border-rose-200 px-3.5 py-1.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span> Certified Bridal Artists • 100% Authentic Luxury Products
+      <!-- Left Bold Copy -->
+      <div class="lg:col-span-6">
+        <span class="liquid-rose-pill inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-pink-100 px-4 py-2 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-pink-300 animate-pulse shadow-[0_0_10px_#f9a8d4]"></span>
+          Luxury Indian Bridal • Hair • Skin • Nails
         </span>
 
-        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-stone-900 mt-5 leading-[1.05]">
-          Timeless beauty, crafted for your <span class="text-[#6B2138] italic">most special days.</span>
+        <h1 class="font-serif font-black text-5xl sm:text-6xl md:text-[4.35rem] text-white mt-6 leading-[1.04] tracking-tight drop-shadow-sm">
+          Royal Bridal Beauty, Crafted For Your <span class="italic bg-gradient-to-r from-pink-200 via-rose-100 to-amber-200 bg-clip-text text-transparent">Dream Day.</span>
         </h1>
 
-        <p class="text-stone-600 mt-5 text-base md:text-lg max-w-xl leading-relaxed">
-          From HD & Airbrush Bridal Makeup to Korean Glass-Skin Facials and luxury hair transformations — transparent pricing and relaxing studio pampering under one roof.
+        <p class="text-pink-100/90 font-medium mt-6 text-base sm:text-lg max-w-xl leading-relaxed">
+          Experience flawless <strong class="font-extrabold text-white">HD & Airbrush Indian Bridal Makeup</strong>, Korean Glass-Skin Facials, and luxury hair transformations — inside a private, floral rose-lit studio.
         </p>
 
         <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
-          <a href="#book" class="text-center bg-[#4A1525] text-white font-semibold px-7 py-3.5 rounded-full hover:bg-[#6B2138] transition shadow-md">
-            Reserve Your Slot →
+          <a href="#book" class="rose-glow-btn text-center font-extrabold px-8 py-4 rounded-full text-sm sm:text-base">
+            Reserve Bridal / Salon Slot →
           </a>
-          <a href="#services" class="text-center bg-white border border-stone-300 text-stone-800 font-semibold px-7 py-3.5 rounded-full hover:border-[#4A1525] transition">
-            Explore Rate Card
+          <a href="#services" class="liquid-rose-pill text-center text-white font-extrabold px-8 py-4 rounded-full hover:bg-white/25 transition text-sm sm:text-base">
+            Explore Rate Menu
           </a>
         </div>
 
-        <div class="mt-10 pt-8 border-t border-rose-100 grid grid-cols-3 gap-4 max-w-lg">
-          <div>
-            <p class="font-serif text-3xl font-bold text-[#4A1525]">600+</p>
-            <p class="text-xs text-stone-500 mt-0.5">Brides Styled</p>
+        <!-- Translucent Liquid Glass Trust Metrics -->
+        <div class="mt-10 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
+          <div class="liquid-rose-glass rounded-2xl p-4 text-center">
+            <p class="font-serif text-2xl sm:text-3xl font-black text-white">600+</p>
+            <p class="text-[11px] font-bold text-pink-200 mt-0.5">Brides Styled</p>
           </div>
-          <div>
-            <p class="font-serif text-3xl font-bold text-[#4A1525]">MAC & Huda</p>
-            <p class="text-xs text-stone-500 mt-0.5">Pro Makeup Kits</p>
+          <div class="liquid-rose-glass rounded-2xl p-4 text-center">
+            <p class="font-serif text-2xl sm:text-3xl font-black text-amber-200">100%</p>
+            <p class="text-[11px] font-bold text-pink-200 mt-0.5">MAC & Huda Kits</p>
           </div>
-          <div>
-            <p class="font-serif text-3xl font-bold text-[#4A1525]">100%</p>
-            <p class="text-xs text-stone-500 mt-0.5">Hygiene & Privacy</p>
+          <div class="liquid-rose-glass rounded-2xl p-4 text-center">
+            <p class="font-serif text-2xl sm:text-3xl font-black text-pink-200">4.9★</p>
+            <p class="text-[11px] font-bold text-pink-200 mt-0.5">Client Rating</p>
           </div>
         </div>
       </div>
 
-      <!-- Right Visual Card -->
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl overflow-hidden shadow-xl border border-rose-100 bg-white">
-          <img
-            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
-            alt="Luxury Beauty Salon & Makeup"
-            onerror="this.style.display='none'"
-            class="w-full h-80 sm:h-[420px] object-cover"
-          />
-          <div class="p-5 flex items-center justify-between bg-white">
-            <div>
-              <p class="text-xs text-rose-700 font-semibold uppercase tracking-wider">Wedding Season Open</p>
-              <p class="text-sm font-bold text-stone-900 mt-0.5">2026–27 Bridal Slots Filling Fast</p>
+      <!-- Right 2-Photo Proper Indian Bridal Collage -->
+      <div class="lg:col-span-6 relative">
+        <div class="grid grid-cols-12 gap-4 items-center">
+          <!-- Tall Main Indian Bridal Portrait (Full Face + Jewelry) -->
+          <div class="col-span-7 rounded-[2rem] overflow-hidden shadow-2xl border-2 border-white/45 bg-rose-950/60 relative group">
+            <img
+              src="https://images.pexels.com/photos/30825617/pexels-photo-30825617.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Indian Bride HD Bridal Makeup & Traditional Jewelry"
+              class="w-full h-[370px] sm:h-[470px] object-cover object-top group-hover:scale-105 transition duration-700"
+            />
+            <div class="absolute inset-x-3 bottom-3 liquid-rose-glass rounded-2xl p-3.5">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-200">Signature Bridal</p>
+              <p class="font-serif font-black text-sm sm:text-base text-white">HD & Airbrush Indian Bride</p>
             </div>
-            <a href="#book" class="text-xs font-bold text-[#4A1525] bg-rose-50 px-4 py-2 rounded-full hover:bg-rose-100">
-              Check Date →
-            </a>
+          </div>
+
+          <!-- Right Stacked Second Bridal Portrait + Season Glass Card -->
+          <div class="col-span-5 space-y-4">
+            <div class="rounded-[1.75rem] overflow-hidden shadow-xl border-2 border-white/45 bg-rose-950/60 group">
+              <img
+                src="https://images.pexels.com/photos/41600817/pexels-photo-41600817.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Royal Indian Bridal Attire and Glam Makeup"
+                class="w-full h-48 sm:h-60 object-cover object-top group-hover:scale-105 transition duration-700"
+              />
+            </div>
+
+            <div class="liquid-rose-glass rounded-[1.75rem] p-4 sm:p-5">
+              <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-white/20 border border-white/30 text-amber-200 px-2.5 py-1 rounded-full">2026–27 Wedding Season</span>
+              <p class="font-serif font-black text-lg sm:text-xl text-white mt-2 leading-snug">Bridal Dates Filling Fast</p>
+              <a href="#book" class="inline-block mt-2.5 text-xs font-extrabold text-pink-200 hover:text-white underline">Check Availability →</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE SERVICE MENU TABS -->
-  <section id="services" class="px-5 md:px-16 py-16 bg-white border-y border-rose-100">
-    <div class="max-w-6xl mx-auto">
+  <!-- 3. SIGNATURE BRIDAL & BEAUTY LOOKBOOK GALLERY -->
+  <section id="lookbook" class="px-5 md:px-14 py-14 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-pink-200">Studio Showcase</p>
+        <h2 class="font-serif font-black text-4xl sm:text-5xl text-white mt-1">Our Signature Transformations</h2>
+      </div>
+      <p class="text-sm font-semibold text-pink-100/85 max-w-md">Real luxury bridal finishes, glossy hair transformations, and glass-skin facials tailored for Indian skin tones.</p>
+    </div>
+
+    <div class="mt-9 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <!-- Look 1: Indian Bridal Glam -->
+      <div class="group relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/35 bg-rose-950/60 aspect-[3/4]">
+        <img
+          src="https://images.pexels.com/photos/41548993/pexels-photo-41548993.jpeg?auto=compress&cs=tinysrgb&w=800"
+          alt="Indian Bride Adjusting Bridal Jewelry"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#2a0616]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 inset-x-3 liquid-rose-glass rounded-2xl p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-200">Royal Bridal</p>
+          <p class="font-serif font-black text-base sm:text-lg text-white">HD Soft-Glam</p>
+        </div>
+      </div>
+
+      <!-- Look 2: Proper Hair Styling Salon (Smiling Mirror Shot) -->
+      <div class="group relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/35 bg-rose-950/60 aspect-[3/4]">
+        <img
+          src="https://images.pexels.com/photos/29498301/pexels-photo-29498301.jpeg?auto=compress&cs=tinysrgb&w=800"
+          alt="Woman Getting Luxury Hair Styling in Salon Mirror"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#2a0616]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 inset-x-3 liquid-rose-glass rounded-2xl p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-pink-200">Hair Lounge</p>
+          <p class="font-serif font-black text-base sm:text-lg text-white">Botox & Styling</p>
+        </div>
+      </div>
+
+      <!-- Look 3: Korean Hydra Facial -->
+      <div class="group relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/35 bg-rose-950/60 aspect-[3/4]">
+        <img
+          src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85"
+          alt="Korean Hydra Facial Skin Glow"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#2a0616]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 inset-x-3 liquid-rose-glass rounded-2xl p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-pink-200">Skin Rituals</p>
+          <p class="font-serif font-black text-base sm:text-lg text-white">Hydra Glass-Skin</p>
+        </div>
+      </div>
+
+      <!-- Look 4: Gel & Bridal Nails -->
+      <div class="group relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/35 bg-rose-950/60 aspect-[3/4]">
+        <img
+          src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85"
+          alt="Luxury Pink Gel Nail Extensions"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#2a0616]/90 via-transparent to-transparent"></div>
+        <div class="absolute bottom-3 inset-x-3 liquid-rose-glass rounded-2xl p-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-pink-200">Nail Bar</p>
+          <p class="font-serif font-black text-base sm:text-lg text-white">Gel & Bridal Nails</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE RATE CARD TABS (TRUE LIQUID GLASS CONTAINER) -->
+  <section id="services" class="px-5 md:px-14 py-16 max-w-7xl mx-auto">
+    <div class="liquid-rose-glass rounded-[2.5rem] p-6 sm:p-10 md:p-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-rose-700">Transparent Rate Card</p>
-          <h2 class="font-serif text-4xl md:text-5xl text-stone-900 mt-1">Signature Services & Pricing</h2>
+          <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-200">Transparent Menu</p>
+          <h2 class="font-serif font-black text-4xl md:text-5xl text-white mt-1">Signature Services & Rates</h2>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterServices('bridal', this)" class="tab-btn bg-[#4A1525] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+          <button onclick="filterServices('bridal', this)" class="tab-btn rose-glow-btn text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full transition">
             Makeup & Bridal
           </button>
-          <button onclick="filterServices('hair', this)" class="tab-btn bg-rose-50 text-stone-700 hover:bg-rose-100 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+          <button onclick="filterServices('hair', this)" class="tab-btn liquid-rose-pill text-white hover:bg-white/25 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full transition">
             Hair & Spa
           </button>
-          <button onclick="filterServices('skin', this)" class="tab-btn bg-rose-50 text-stone-700 hover:bg-rose-100 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+          <button onclick="filterServices('skin', this)" class="tab-btn liquid-rose-pill text-white hover:bg-white/25 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full transition">
             Facials & Nails
           </button>
         </div>
@@ -144,80 +369,79 @@
     </div>
   </section>
 
-  <!-- 4. BRIDAL & ARTIST HIGHLIGHT -->
-  <section id="bridal" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
+  <!-- 5. BRIDAL ARTIST & PRE-BRIDAL LUXURY SUITE -->
+  <section id="bridal" class="px-5 md:px-14 py-12 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-      <div class="md:col-span-7 bg-white border border-rose-100 rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-center">
+      <div class="md:col-span-7 liquid-rose-glass rounded-[2rem] p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-center">
         <img
-          src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=500&q=80"
-          alt="Lead Makeup Artist"
-          onerror="this.style.display='none'"
-          class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover shrink-0 border border-rose-100"
+          src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=500&q=85"
+          alt="Luxury Makeup Studio Kit"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl object-cover shrink-0 border-2 border-white/50 shadow-xl"
         />
         <div>
-          <span class="text-xs font-bold text-rose-700 uppercase tracking-wider">Founder & Lead MUA</span>
-          <h3 class="font-serif text-3xl text-stone-900 mt-1">Riya Malhotra</h3>
-          <p class="text-xs font-semibold text-stone-500 mt-1">Certified Pro Makeup Artist • 9+ Years Experience</p>
-          <p class="text-sm text-stone-600 mt-3 leading-relaxed">
-            Known for natural, skin-like HD & Airbrush finishes that never look cakey and last 14+ hours through every wedding ceremony.
+          <span class="text-xs font-extrabold text-amber-200 uppercase tracking-widest">Founder & Lead MUA</span>
+          <h3 class="font-serif font-black text-3xl text-white mt-1">Riya Malhotra</h3>
+          <p class="text-xs font-bold text-pink-200 mt-1">Certified Pro Makeup Artist • 9+ Years Experience</p>
+          <p class="text-sm font-medium text-pink-100/90 mt-3 leading-relaxed">
+            Specialized in weightless, sweat-proof HD & Airbrush Indian bridal looks that enhance your natural features and stay fresh for 16+ hours.
           </p>
         </div>
       </div>
 
-      <div class="md:col-span-5 bg-[#4A1525] text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+      <div class="md:col-span-5 liquid-rose-glass rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between border-pink-200/50 bg-gradient-to-br from-pink-500/25 via-rose-500/20 to-rose-900/40">
         <div>
-          <span class="text-xs font-bold text-amber-200 uppercase tracking-wider">Pre-Bridal Glow Package</span>
-          <h3 class="font-serif text-3xl mt-2">Complete 3-Session Pre-Bridal Care</h3>
-          <p class="text-sm text-rose-100/80 mt-3 leading-relaxed">
-            Includes Hydra Facial, Full Body Polish, Hair Spa, Gel Nails & Draping Trial — starting at just ₹7,999.
+          <span class="inline-block text-[11px] font-extrabold text-amber-200 bg-white/15 border border-white/25 backdrop-blur px-3 py-1 rounded-full uppercase tracking-wider">Pre-Bridal Glow Suite</span>
+          <h3 class="font-serif font-black text-3xl text-white mt-3 leading-tight">3-Session Luxury Pre-Bridal Package</h3>
+          <p class="text-sm font-medium text-pink-100 mt-3 leading-relaxed">
+            Includes Korean Hydra Facial, Full Body Polish, Hair Spa, Gel Nails & Draping Trial — starting at <strong class="text-amber-200 font-extrabold">₹7,999</strong>.
           </p>
         </div>
-        <a href="#book" class="mt-6 inline-block text-center bg-rose-100 text-[#4A1525] font-bold text-xs px-5 py-3 rounded-full hover:bg-white transition">
+        <a href="#book" onclick="chooseService('Pre-Bridal Package')" class="rose-glow-btn mt-6 inline-block text-center font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-full">
           Book Free Bridal Consultation →
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE APPOINTMENT & BRIDAL BOOKING -->
-  <section id="book" class="px-5 md:px-16 py-16 bg-rose-50/60 border-y border-rose-100">
-    <div class="max-w-3xl mx-auto bg-white border border-rose-100 rounded-3xl p-6 sm:p-10 shadow-sm">
+  <!-- 6. INTERACTIVE APPOINTMENT & BRIDAL BOOKING -->
+  <section id="book" class="px-5 md:px-14 py-16 max-w-4xl mx-auto">
+    <div class="liquid-rose-glass rounded-[2.5rem] p-7 sm:p-11">
       <div class="text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-rose-700">Instant Slot Request</span>
-        <h2 class="font-serif text-4xl text-stone-900 mt-1">Book Your Salon or Bridal Slot</h2>
-        <p class="text-sm text-stone-500 mt-2">Select your date & service — receive instant confirmation on WhatsApp.</p>
+        <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-200">Instant Slot Request</span>
+        <h2 class="font-serif font-black text-4xl sm:text-5xl text-white mt-1">Book Your Salon or Bridal Slot</h2>
+        <p class="text-sm font-semibold text-pink-100/85 mt-2">Pick your date & preferred service — receive instant confirmation on WhatsApp.</p>
       </div>
 
       <form id="salonBookingForm" class="mt-8 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Your Name</label>
+            <label class="block text-xs font-extrabold text-pink-100 mb-1.5">Your Name</label>
             <input id="clientName" type="text" required placeholder="e.g. Anjali Verma"
-              class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:border-[#4A1525] focus:bg-white outline-none" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-sm font-semibold text-white placeholder:text-pink-200/65 focus:border-white focus:bg-white/22 outline-none transition" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Preferred Date</label>
+            <label class="block text-xs font-extrabold text-pink-100 mb-1.5">Preferred Date</label>
             <input id="visitDate" type="date" required
-              class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:border-[#4A1525] focus:bg-white outline-none" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-sm font-semibold text-white [color-scheme:dark] focus:border-white focus:bg-white/22 outline-none transition" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-2">Preferred Time Slot</label>
+          <label class="block text-xs font-extrabold text-pink-100 mb-2">Preferred Time Slot</label>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <button type="button" onclick="selectSlot(this, '11:00 AM')" class="slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition">11:00 AM</button>
-            <button type="button" onclick="selectSlot(this, '01:00 PM')" class="slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition">01:00 PM</button>
-            <button type="button" onclick="selectSlot(this, '03:00 PM')" class="slot-btn border-2 border-[#4A1525] bg-[#4A1525] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition">03:00 PM</button>
-            <button type="button" onclick="selectSlot(this, '04:30 PM')" class="slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition">04:30 PM</button>
-            <button type="button" onclick="selectSlot(this, '06:00 PM')" class="slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition">06:00 PM</button>
-            <button type="button" onclick="selectSlot(this, 'Bridal Inquiry')" class="slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition">Bridal Inquiry</button>
+            <button type="button" onclick="selectSlot(this, '11:00 AM')" class="slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition">11:00 AM</button>
+            <button type="button" onclick="selectSlot(this, '01:00 PM')" class="slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition">01:00 PM</button>
+            <button type="button" onclick="selectSlot(this, '03:00 PM')" class="slot-btn rose-glow-btn text-xs sm:text-sm font-extrabold py-3 rounded-2xl transition">03:00 PM</button>
+            <button type="button" onclick="selectSlot(this, '04:30 PM')" class="slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition">04:30 PM</button>
+            <button type="button" onclick="selectSlot(this, '06:00 PM')" class="slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition">06:00 PM</button>
+            <button type="button" onclick="selectSlot(this, 'Bridal Inquiry')" class="slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition">Bridal Inquiry</button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Select Service</label>
+          <label class="block text-xs font-extrabold text-pink-100 mb-1.5">Select Service</label>
           <select id="serviceType"
-            class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:border-[#4A1525] focus:bg-white outline-none">
+            class="w-full px-4 py-3.5 rounded-2xl bg-[#460d26]/90 border border-white/30 text-sm font-bold text-white focus:border-white outline-none transition">
             <option value="HD / Airbrush Bridal Makeup">HD / Airbrush Bridal Makeup</option>
             <option value="Party / Engagement Makeup">Party / Engagement Makeup</option>
             <option value="Keratin / Hair Botox / Styling">Keratin / Hair Botox / Styling</option>
@@ -228,88 +452,88 @@
         </div>
 
         <button type="submit"
-          class="w-full bg-[#4A1525] text-white font-bold py-4 rounded-full hover:bg-[#6B2138] transition shadow-md text-sm sm:text-base">
+          class="rose-glow-btn w-full font-extrabold py-4 rounded-full text-sm sm:text-base">
           Confirm Slot on WhatsApp →
         </button>
       </form>
     </div>
   </section>
 
-  <!-- 6. CLIENT LOVE -->
-  <section id="reviews" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
-    <h2 class="font-serif text-4xl text-center text-stone-900">Loved By Our Brides & Regulars</h2>
+  <!-- 7. CLIENT LOVE -->
+  <section id="reviews" class="px-5 md:px-14 py-12 max-w-7xl mx-auto">
+    <h2 class="font-serif font-black text-4xl sm:text-5xl text-center text-white">Loved By Our Brides & Regulars</h2>
     <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white border border-rose-100 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-stone-600 mt-3 leading-relaxed">"My bridal airbrush makeup stayed flawless till 5 AM pheras. Zero heaviness and everyone asked which artist did my look!"</p>
-        <p class="text-xs font-bold text-stone-900 mt-4">— Shreya Singh • Bridal Client</p>
+      <div class="liquid-rose-card rounded-3xl p-7">
+        <p class="text-amber-300 text-base">★★★★★</p>
+        <p class="text-sm font-semibold text-pink-100 mt-3 leading-relaxed">"My bridal airbrush makeup stayed flawless till 5 AM pheras. Zero heaviness and everyone asked which artist did my look!"</p>
+        <p class="text-xs font-extrabold text-white mt-4">— Shreya Singh • Bridal Client</p>
       </div>
-      <div class="bg-white border border-rose-100 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-stone-600 mt-3 leading-relaxed">"Super hygienic studio, genuine products, and no hidden charges. Their Hydra Facial gave me instant glow before my engagement."</p>
-        <p class="text-xs font-bold text-stone-900 mt-4">— Kriti Verma • Google Review</p>
+      <div class="liquid-rose-card rounded-3xl p-7">
+        <p class="text-amber-300 text-base">★★★★★</p>
+        <p class="text-sm font-semibold text-pink-100 mt-3 leading-relaxed">"Super hygienic pink luxury studio, genuine products, and zero hidden charges. Their Hydra Facial gave me instant glass-skin glow."</p>
+        <p class="text-xs font-extrabold text-white mt-4">— Kriti Verma • Google Review</p>
       </div>
-      <div class="bg-white border border-rose-100 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-stone-600 mt-3 leading-relaxed">"Booked my hair botox slot directly on the website and got zero wait time. Best ladies-only salon vibe in town."</p>
-        <p class="text-xs font-bold text-stone-900 mt-4">— Pooja Raj • Regular Client</p>
+      <div class="liquid-rose-card rounded-3xl p-7">
+        <p class="text-amber-300 text-base">★★★★★</p>
+        <p class="text-sm font-semibold text-pink-100 mt-3 leading-relaxed">"Booked my hair botox & gel nails directly on the website and got zero wait time. Best ladies-only salon vibe in town."</p>
+        <p class="text-xs font-extrabold text-white mt-4">— Pooja Raj • Regular Client</p>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-stone-950 text-stone-400 text-center py-8 px-5 text-xs">
-    <p class="font-serif text-lg text-white">Velvet Glow Salon & Bridal Studio</p>
-    <p class="mt-1">Boring Road, Patna • Tue–Sun: 10:30 AM – 8:30 PM</p>
-    <p class="mt-3 text-stone-500">© 2026 Demo Crafted by Grooty Studio.</p>
+  <footer class="bg-[#1e0410]/80 backdrop-blur-md border-t border-white/15 text-pink-200/80 text-center py-9 px-5 text-xs font-medium mt-10">
+    <p class="font-serif font-black text-xl text-white">Velvet Glow Salon & Bridal Studio</p>
+    <p class="mt-1.5">Boring Road, Patna • Tue–Sun: 10:30 AM – 8:30 PM</p>
+    <p class="mt-3 text-pink-200/50">© 2026 Demo Crafted by Grooty Studio.</p>
   </footer>
 
   <!-- MOBILE STICKY BAR -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-rose-100 px-4 py-3 flex gap-3 shadow-2xl">
-    <a href="tel:+917781897778" class="flex-1 text-center border border-[#4A1525] text-[#4A1525] font-bold text-xs py-3 rounded-full">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 liquid-rose-glass px-4 py-3 flex gap-3">
+    <a href="tel:+917781897778" class="flex-1 text-center liquid-rose-pill text-white font-extrabold text-xs py-3 rounded-full">
       📞 Call Studio
     </a>
-    <a href="#book" class="flex-1 text-center bg-[#4A1525] text-white font-bold text-xs py-3 rounded-full">
+    <a href="#book" class="flex-1 text-center rose-glow-btn font-extrabold text-xs py-3 rounded-full">
       ✨ Book Slot
     </a>
   </div>
 
-  <!-- 7. LIVE GEMINI AI BEAUTY ASSISTANT -->
+  <!-- 8. LIVE GEMINI AI BEAUTY ASSISTANT -->
   <div class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50">
-    <div id="salonAiBox" class="hidden mb-3 w-80 sm:w-96 bg-white border border-rose-200 rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-[#4A1525] text-white px-4 py-3.5 flex items-center justify-between">
+    <div id="salonAiBox" class="hidden mb-3 w-80 sm:w-96 liquid-rose-glass rounded-3xl overflow-hidden border border-white/40 bg-[#3a0b20]/85">
+      <div class="bg-gradient-to-r from-[#500d2c] via-[#831843] to-[#be185d] text-white px-4 py-3.5 flex items-center justify-between border-b border-white/20">
         <div>
-          <p class="text-sm font-bold flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-rose-300 animate-pulse"></span> Velvet Glow AI Desk
+          <p class="text-sm font-extrabold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-pink-200 animate-pulse"></span> Velvet Glow AI Desk
           </p>
-          <p class="text-[11px] text-rose-200">24/7 Beauty & Bridal Concierge</p>
+          <p class="text-[11px] font-medium text-pink-100">24/7 Beauty & Bridal Concierge</p>
         </div>
-        <button type="button" onclick="toggleSalonChat()" class="text-rose-200 hover:text-white text-lg leading-none">✕</button>
+        <button type="button" onclick="toggleSalonChat()" class="text-pink-100 hover:text-white text-lg font-bold leading-none">✕</button>
       </div>
 
-      <div id="salonChatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#FDFBF7]">
-        <div class="bg-white border border-rose-100 text-stone-700 p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
-          Hi gorgeous! Welcome to Velvet Glow Studio. Ask me anything about Bridal Makeup packages, Hair Spa, Facials, or available slots!
+      <div id="salonChatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#2b0717]/75">
+        <div class="bg-white/15 border border-white/20 text-white font-medium p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
+          Hi gorgeous! Welcome to Velvet Glow Studio. Ask me anything about Indian Bridal Makeup packages, Hair Spa, Facials, or available slots! ✨
         </div>
       </div>
 
-      <div class="px-3 py-2 bg-white border-t border-rose-100 flex gap-1.5 overflow-x-auto">
-        <button type="button" onclick="sendSalonQuestion('Bridal makeup ka rate kya hai?')" class="whitespace-nowrap text-[11px] bg-rose-50 hover:bg-rose-100 text-[#6B2138] font-semibold px-3 py-1.5 rounded-full">Bridal Rates?</button>
-        <button type="button" onclick="sendSalonQuestion('Party makeup aur hair styling charges?')" class="whitespace-nowrap text-[11px] bg-rose-50 hover:bg-rose-100 text-[#6B2138] font-semibold px-3 py-1.5 rounded-full">Party Makeup?</button>
-        <button type="button" onclick="sendSalonQuestion('Pre-bridal package mein kya included hai?')" class="whitespace-nowrap text-[11px] bg-rose-50 hover:bg-rose-100 text-[#6B2138] font-semibold px-3 py-1.5 rounded-full">Pre-Bridal?</button>
+      <div class="px-3 py-2 bg-[#360a1e]/90 border-t border-white/15 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendSalonQuestion('Bridal makeup ka rate kya hai?')" class="whitespace-nowrap text-[11px] bg-white/15 hover:bg-white/25 text-pink-100 font-bold px-3 py-1.5 rounded-full border border-white/20">Bridal Rates?</button>
+        <button type="button" onclick="sendSalonQuestion('Party makeup aur hair styling charges?')" class="whitespace-nowrap text-[11px] bg-white/15 hover:bg-white/25 text-pink-100 font-bold px-3 py-1.5 rounded-full border border-white/20">Party Makeup?</button>
+        <button type="button" onclick="sendSalonQuestion('Pre-bridal package mein kya included hai?')" class="whitespace-nowrap text-[11px] bg-white/15 hover:bg-white/25 text-pink-100 font-bold px-3 py-1.5 rounded-full border border-white/20">Pre-Bridal?</button>
       </div>
 
-      <form id="salonChatForm" class="p-3 bg-white border-t border-rose-100 flex gap-2">
-        <input id="salonChatInput" type="text" placeholder="Ask about makeup, hair, skin..."
-          class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-900 outline-none focus:border-[#4A1525] focus:bg-white" />
-        <button id="salonSendBtn" type="submit" class="bg-[#4A1525] text-white font-bold text-xs px-4 py-2 rounded-xl hover:bg-[#6B2138] transition">
+      <form id="salonChatForm" class="p-3 bg-[#2c0818]/95 border-t border-white/15 flex gap-2">
+        <input id="salonChatInput" type="text" placeholder="Ask about bridal, hair, nails..."
+          class="flex-1 bg-white/15 border border-white/25 rounded-full px-4 py-2 text-xs font-semibold text-white placeholder:text-pink-200/70 outline-none focus:border-white" />
+        <button id="salonSendBtn" type="submit" class="rose-glow-btn font-extrabold text-xs px-4 py-2 rounded-full">
           Send
         </button>
       </form>
     </div>
 
     <button type="button" onclick="toggleSalonChat()"
-      class="ml-auto flex items-center gap-2 bg-[#4A1525] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl hover:bg-[#6B2138] transition border border-rose-300/30">
+      class="rose-deep-btn ml-auto flex items-center gap-2 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-full">
       <span>✨</span> Ask AI Beauty Desk
     </button>
   </div>
@@ -317,7 +541,6 @@
   <!-- JAVASCRIPT -->
   <script>
     const salonPhone = "917781897778";
-    // Jab is demo ke liye Google Sheet banao toh uska /exec link yahan daal dena (abhi blank safe hai)
     const sheetURL = "";
     let selectedSlot = "03:00 PM";
 
@@ -331,34 +554,39 @@
     // 1. Dynamic Service Menu Data
     const servicesData = {
       bridal: [
-        { name: "HD Bridal Makeup", price: "₹14,999", tag: "Includes Hair & Draping", desc: "Flawless high-definition bridal look using MAC, Huda Beauty & NARS products with lashes & lenses." },
-        { name: "Airbrush Luxury Bridal", price: "₹21,999", tag: "Waterproof • 16 Hr Wear", desc: "Ultra-lightweight silicon airbrush base for sweat-proof, photo-ready wedding glam." },
-        { name: "Party / Engagement Makeup", price: "₹3,499", tag: "Soft Glam / Traditional", desc: "Custom eye look, blow-dry or bun styling, and saree/lehenga draping included." }
+        { name: "HD Bridal Makeup", price: "₹14,999", tag: "Hair + Lashes + Draping", option: "HD / Airbrush Bridal Makeup", desc: "Flawless high-definition Indian bridal look using MAC, Huda Beauty & NARS products with lenses & dupatta draping." },
+        { name: "Airbrush Luxury Bridal", price: "₹21,999", tag: "Waterproof • 16 Hr Wear", option: "HD / Airbrush Bridal Makeup", desc: "Ultra-lightweight silicon airbrush base for sweat-proof, photo-ready wedding & reception glam." },
+        { name: "Party / Engagement Glam", price: "₹3,499", tag: "Soft Glam / Traditional", option: "Party / Engagement Makeup", desc: "Custom eye look, voluminous blow-dry or floral bun styling, and saree/lehenga draping included." }
       ],
       hair: [
-        { name: "Keratin / Hair Botox", price: "₹3,999", tag: "Frizz-Free Shine", desc: "Deep protein repair for silky, manageable hair lasting 4–6 months." },
-        { name: "Global Color / Balayage", price: "₹4,499", tag: "L'Oréal Pro", desc: "Ammonia-free rich color tones and dimensional highlights tailored to your skin tone." },
-        { name: "Luxury Haircut & Spa", price: "₹1,199", tag: "60 Mins Relax", desc: "Precision layered haircut, nourishing steam spa, and bouncy salon blow-dry." }
+        { name: "Keratin / Hair Botox", price: "₹3,999", tag: "Frizz-Free Mirror Shine", option: "Keratin / Hair Botox / Styling", desc: "Deep protein repair for silky, effortlessly manageable hair lasting 4–6 months." },
+        { name: "Global Color / Balayage", price: "₹4,499", tag: "L'Oréal Pro", option: "Keratin / Hair Botox / Styling", desc: "Ammonia-free rich color tones and dimensional highlights tailored to Indian skin undertones." },
+        { name: "Luxury Haircut & Spa", price: "₹1,199", tag: "60 Mins Pampering", option: "Keratin / Hair Botox / Styling", desc: "Precision layered haircut, nourishing steam spa, and bouncy salon blow-dry." }
       ],
       skin: [
-        { name: "Korean Hydra Facial", price: "₹2,499", tag: "Instant Glass Skin", desc: "6-step deep pore cleansing, painless exfoliation, and glowing serum infusion." },
-        { name: "Gel Nail Extensions", price: "₹1,499", tag: "Custom Nail Art", desc: "Long-lasting soft gel extensions with chrome, French, or bridal nail art." },
-        { name: "O3+ Bridal Glow Facial", price: "₹1,899", tag: "De-Tan & Brightening", desc: "Removes dullness and sun tan for radiant skin before functions." }
+        { name: "Korean Hydra Facial", price: "₹2,499", tag: "Instant Glass Skin", option: "Hydra Facial / Skin Glow", desc: "6-step deep pore cleansing, painless exfoliation, and glowing hyaluronic serum infusion." },
+        { name: "Gel Nail Extensions", price: "₹1,499", tag: "Custom Pink / Chrome Art", option: "Gel Nail Extensions", desc: "Long-lasting soft gel extensions with French tips, chrome, or custom bridal nail art." },
+        { name: "O3+ Bridal Glow Facial", price: "₹1,899", tag: "De-Tan & Brightening", option: "Hydra Facial / Skin Glow", desc: "Removes dullness and sun tan for radiant, camera-ready skin before wedding functions." }
       ]
     };
+
+    function chooseService(serviceName) {
+      const sel = document.getElementById("serviceType");
+      if (sel) sel.value = serviceName;
+    }
 
     function renderServices(category) {
       const grid = document.getElementById("serviceGrid");
       grid.innerHTML = servicesData[category].map(item => `
-        <div class="p-6 rounded-2xl border border-rose-100 bg-[#FDFBF7] hover:border-[#4A1525] transition flex flex-col justify-between">
+        <div class="liquid-rose-card p-6 rounded-3xl flex flex-col justify-between">
           <div>
-            <span class="text-[11px] font-bold text-[#6B2138] bg-rose-50 px-2.5 py-1 rounded-full">${item.tag}</span>
-            <h3 class="font-serif text-2xl font-bold text-stone-900 mt-3">${item.name}</h3>
-            <p class="text-sm text-stone-600 mt-2 leading-relaxed">${item.desc}</p>
+            <span class="text-[11px] font-extrabold text-amber-200 bg-white/15 border border-white/25 px-3 py-1 rounded-full">${item.tag}</span>
+            <h3 class="font-serif text-2xl font-black text-white mt-4">${item.name}</h3>
+            <p class="text-sm font-medium text-pink-100/85 mt-2 leading-relaxed">${item.desc}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-rose-100 flex items-center justify-between">
-            <p class="text-xs text-stone-500">Starts at <span class="text-base font-extrabold text-stone-900 ml-1">${item.price}</span></p>
-            <a href="#book" class="text-xs font-bold text-[#4A1525] hover:underline">Book →</a>
+          <div class="mt-6 pt-4 border-t border-white/20 flex items-center justify-between">
+            <p class="text-xs font-bold text-pink-200">Starts at <span class="text-lg font-black text-white ml-1">${item.price}</span></p>
+            <a href="#book" onclick="chooseService('${item.option}')" class="text-xs font-extrabold text-amber-200 hover:text-white transition">Book →</a>
           </div>
         </div>
       `).join("");
@@ -366,9 +594,9 @@
 
     function filterServices(category, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => {
-        b.className = "tab-btn bg-rose-50 text-stone-700 hover:bg-rose-100 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
+        b.className = "tab-btn liquid-rose-pill text-white hover:bg-white/25 text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full transition";
       });
-      btn.className = "tab-btn bg-[#4A1525] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
+      btn.className = "tab-btn rose-glow-btn text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-full transition";
       renderServices(category);
     }
 
@@ -378,9 +606,9 @@
     function selectSlot(clickedBtn, timeText) {
       selectedSlot = timeText;
       document.querySelectorAll(".slot-btn").forEach(btn => {
-        btn.className = "slot-btn border border-stone-200 bg-stone-50 text-stone-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-[#4A1525] transition";
+        btn.className = "slot-btn liquid-rose-pill text-white text-xs sm:text-sm font-extrabold py-3 rounded-2xl hover:bg-white/25 transition";
       });
-      clickedBtn.className = "slot-btn border-2 border-[#4A1525] bg-[#4A1525] text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition";
+      clickedBtn.className = "slot-btn rose-glow-btn text-xs sm:text-sm font-extrabold py-3 rounded-2xl transition";
     }
 
     // 3. Google Sheet + WhatsApp Booking
@@ -416,8 +644,8 @@
       const box = document.getElementById("salonChatMessages");
       const div = document.createElement("div");
       div.className = isUser
-        ? "bg-[#4A1525] text-white font-medium p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
-        : "bg-white border border-rose-100 text-stone-700 p-3 rounded-2xl rounded-tl-none mr-6 shadow-sm leading-relaxed";
+        ? "bg-gradient-to-r from-pink-200 to-rose-200 text-rose-950 font-bold p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed shadow-sm"
+        : "bg-white/15 border border-white/20 text-white font-medium p-3 rounded-2xl rounded-tl-none mr-6 shadow-sm leading-relaxed";
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
